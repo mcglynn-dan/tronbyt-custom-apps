@@ -1,0 +1,9 @@
+---
+id: weathernow
+name: Weather Now
+summary: Current and feels-like temperatures
+desc: Current weather on a single screen.
+author: JeffLac & RichardD012 (original Weather app)
+recommendedInterval: 5
+supports2x: true
+category: weather
