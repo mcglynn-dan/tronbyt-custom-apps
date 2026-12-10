@@ -199,24 +199,61 @@ def error_display(message, scale = 1):
     )
 
 def get_schema():
+    options = [
+        schema.Option(
+            display = "Fahrenheit",
+            value = "imperial",
+        ),
+        schema.Option(
+            display = "Celsius",
+            value = "metric",
+        ),
+    ]
+
     return schema.Schema(
         version = "1",
         fields = [
-            schema.Location(id = "location", name = "Location", icon = "locationDot"),
+            schema.Location(
+                id = "location",
+                name = "Location",
+                desc = "Location for the display of the weather.",
+                icon = "locationDot",
+            ),
             schema.Dropdown(
                 id = "units",
                 name = "Units",
-                default = "imperial",
-                options = [
-                    schema.Option(display = "Fahrenheit", value = "imperial"),
-                    schema.Option(display = "Celsius", value = "metric"),
-                ],
+                desc = "Display units.",
+                default = options[0].value,
+                options = options,
+                icon = "calendar",
             ),
-            schema.Text(id = "api_v3", name = "OpenWeather One Call API Key", secret = True),
-            schema.Text(id = "api_v2", name = "OpenWeather Standard API Key", secret = True),
-            schema.Text(id = "cache_mins", name = "Cache Duration (minutes)", default = "5"),
-            schema.Toggle(id = "force_1x_images", name = "Force 1x Images", default = False) if canvas.is2x() else None,
+            schema.Text(
+                id = "api_v3",
+                name = "OpenWeather One Call API Key (Optional)",
+                desc = "One Call API 4.0 (or 3.0) key for enhanced features. Requires 'One Call by Call' subscription with 1000 free calls/day.",
+                icon = "gear",
+                secret = True,
+            ),
+            schema.Text(
+                id = "api_v2",
+                name = "OpenWeather API 2.5 Key",
+                desc = "Enter your Standard API 2.5 key to show current and feels-like temperatures. The One Call key above is optional.",
+                icon = "gear",
+                secret = True,
+            ),
+            schema.Text(
+                id = "cache_mins",
+                name = "Cache Duration",
+                desc = "How long to cache weather data (in minutes)",
+                icon = "clock",
+                default = str(DEFAULT_CACHE_MINS),
+            ),
+            schema.Toggle(
+                id = "force_1x_images",
+                name = "Force 1x Images",
+                desc = "The two-day forecast images have been upscaled to 2x. Enable this if you prefer the crispier look of the 1x images.",
+                icon = "magnifyingGlass",
+                default = False,
+            ) if canvas.is2x() else None,
         ],
     )
-
-
